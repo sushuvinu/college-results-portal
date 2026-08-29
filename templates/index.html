@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>College Results App</title>
+
+<!-- Flask Static CSS -->
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<!-- ================================================= -->
+<!-- LOGIN PAGE -->
+<!-- ================================================= -->
+
+<div class="login-container" id="loginPage">
+
+    <div class="login-box">
+
+        <h1>College Results</h1>
+
+        <p>Student Result Portal</p>
+
+        <!-- STUDENT LOGIN -->
+
+        <div id="studentLogin">
+
+            <h3>Student Login</h3>
+
+            <form id="loginForm">
+
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Student ID"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">
+                    Student Login
+                </button>
+
+                <p id="errorMessage"></p>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+        <!-- ADMIN LOGIN -->
+
+        <div id="adminLogin">
+
+            <h3>Admin Login</h3>
+
+            <input
+                type="text"
+                id="adminUsername"
+                placeholder="Admin Username"
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin Password"
+            >
+
+            <button
+                type="button"
+                id="adminLoginBtn"
+            >
+                Admin Login
+            </button>
+
+            <p id="adminMessage"></p>
+
+        </div>
+
+        <div class="demo-login">
+
+            <small>
+                Student Demo: STU1001 / 123456
+            </small>
+
+            <br>
+
+            <small>
+                Admin Demo: admin / admin123
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- ADMIN DASHBOARD -->
+<!-- ================================================= -->
+
+<div
+    id="adminDashboard"
+    class="admin-dashboard hidden"
+>
+
+    <header>
+
+        <div>
+
+            <h1>College Results Admin</h1>
+
+            <p>
+                Administrator Dashboard
+            </p>
+
+        </div>
+
+        <button id="adminLogoutBtn">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ADMIN WELCOME -->
+
+        <section class="admin-welcome">
+
+            <h2>
+                Welcome, Administrator 👋
+            </h2>
+
+            <p>
+                Manage student academic results
+                from this dashboard.
+            </p>
+
+        </section>
+
+
+        <!-- ADMIN STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+
+                <span>
+                    Total Students
+                </span>
+
+                <strong id="totalStudents">
+                    2
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <span>
+                    Total Semesters
+                </span>
+
+                <strong>
+                    6
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <span>
+                    System Status
+                </span>
+
+                <strong class="online">
+                    Online
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- STUDENT MANAGEMENT -->
+        <!-- ================================================= -->
+
+        <section class="admin-card">
+
+            <h2>
+                Student Management
+            </h2>
+
+            <p>
+                Search and manage student result records.
+            </p>
+
+
+            <!-- SEARCH -->
+
+            <div class="admin-search">
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Enter Student ID"
+                >
+
+                <button id="searchStudentBtn">
+                    Search Student
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH RESULT -->
+
+            <div id="studentResult">
+
+                <h3>
+                    Search for a student
+                </h3>
+
+                <p>
+                    Enter a Student ID above.
+                </p>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- ================================================= -->
+            <!-- ADD NEW STUDENT -->
+            <!-- ================================================= -->
+
+            <h2>
+                Add New Student
+            </h2>
+
+            <p>
+                Enter the student's basic academic information.
+            </p>
+
+
+            <div class="add-student-form">
+
+                <input
+                    type="text"
+                    id="newStudentId"
+                    placeholder="Student ID"
+                >
+
+                <input
+                    type="text"
+                    id="newStudentName"
+                    placeholder="Student Name"
+                >
+
+                <input
+                    type="text"
+                    id="newStudentCourse"
+                    placeholder="Course"
+                >
+
+                <input
+                    type="number"
+                    id="newStudentCgpa"
+                    placeholder="CGPA"
+                    step="0.01"
+                    min="0"
+                    max="10"
+                >
+
+                <input
+                    type="number"
+                    id="newStudentPercentage"
+                    placeholder="Percentage"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                >
+
+                <button
+                    type="button"
+                    id="addStudentBtn"
+                >
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <p id="addStudentMessage"></p>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- ADMIN RESULTS -->
+        <!-- ================================================= -->
+
+        <section
+            id="adminResultsSection"
+            class="admin-card hidden"
+        >
+
+            <div class="result-heading">
+
+                <div>
+
+                    <h2>
+                        Student Academic Results
+                    </h2>
+
+                    <p id="adminStudentInfo">
+                        Student information
+                    </p>
+
+                </div>
+
+
+                <select id="adminSemester">
+
+                    <option value="1">
+                        Semester 1
+                    </option>
+
+                    <option value="2">
+                        Semester 2
+                    </option>
+
+                    <option value="3">
+                        Semester 3
+                    </option>
+
+                    <option value="4">
+                        Semester 4
+                    </option>
+
+                    <option value="5">
+                        Semester 5
+                    </option>
+
+                    <option value="6">
+                        Semester 6
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RESULT SUMMARY -->
+
+            <div id="adminResultSummary"></div>
+
+
+            <!-- ADD RESULT BUTTON -->
+
+            <div class="result-actions">
+
+                <button
+                    type="button"
+                    id="addResultBtn"
+                >
+                    + Add Result
+                </button>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ADD / EDIT RESULT FORM -->
+            <!-- ================================================= -->
+
+            <div
+                id="resultForm"
+                class="result-form hidden"
+            >
+
+                <h3 id="resultFormTitle">
+                    Add Result
+                </h3>
+
+
+                <input
+                    type="hidden"
+                    id="editResultId"
+                >
+
+
+                <input
+                    type="number"
+                    id="resultSemester"
+                    placeholder="Semester"
+                    min="1"
+                    max="6"
+                >
+
+
+                <input
+                    type="text"
+                    id="resultSubject"
+                    placeholder="Subject"
+                >
+
+
+                <input
+                    type="number"
+                    id="resultMaxMarks"
+                    placeholder="Maximum Marks"
+                    value="100"
+                    min="1"
+                >
+
+
+                <input
+                    type="number"
+                    id="resultMarks"
+                    placeholder="Marks"
+                    min="0"
+                >
+
+
+                <input
+                    type="text"
+                    id="resultGrade"
+                    placeholder="Grade (A+, A, B+...)"
+                >
+
+
+                <select id="resultStatus">
+
+                    <option value="Pass">
+                        Pass
+                    </option>
+
+                    <option value="Fail">
+                        Fail
+                    </option>
+
+                </select>
+
+
+                <div class="result-form-buttons">
+
+                    <button
+                        type="button"
+                        id="saveResultBtn"
+                    >
+                        Save Result
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelResultBtn"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+
+                <p id="resultFormMessage"></p>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ADMIN RESULTS TABLE -->
+            <!-- ================================================= -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Max Marks
+                            </th>
+
+                            <th>
+                                Marks
+                            </th>
+
+                            <th>
+                                Grade
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="adminResultTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        College Results App |
+        Admin Panel
+
+    </footer>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- STUDENT DASHBOARD -->
+<!-- ================================================= -->
+
+<div
+    id="dashboard"
+    class="dashboard hidden"
+>
+
+    <header>
+
+        <div>
+
+            <h1>
+                College Results Portal
+            </h1>
+
+            <p>
+                Academic Performance Dashboard
+            </p>
+
+        </div>
+
+        <button id="logoutBtn">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================================================= -->
+        <!-- STUDENT INFORMATION -->
+        <!-- ================================================= -->
+
+        <section class="student-card">
+
+            <div class="avatar">
+                SH
+            </div>
+
+            <div>
+
+                <h2>
+                    Sushmitha H S
+                </h2>
+
+                <p>
+                    Student ID: STU1001
+                </p>
+
+                <p>
+                    B.Com
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- STUDENT STATISTICS -->
+        <!-- ================================================= -->
+
+        <section class="stats">
+
+            <div class="stat-box">
+
+                <span>
+                    CGPA
+                </span>
+
+                <strong>
+                    8.32
+                </strong>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <span>
+                    Percentage
+                </span>
+
+                <strong>
+                    79.5%
+                </strong>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <span>
+                    Semesters
+                </span>
+
+                <strong>
+                    6
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- STUDENT RESULTS -->
+        <!-- ================================================= -->
+
+        <section class="results">
+
+            <div class="result-heading">
+
+                <div>
+
+                    <h2>
+                        Semester Results
+                    </h2>
+
+                    <p>
+                        View your subject-wise marks.
+                    </p>
+
+                </div>
+
+
+                <select id="semester">
+
+                    <option value="1">
+                        Semester 1
+                    </option>
+
+                    <option value="2">
+                        Semester 2
+                    </option>
+
+                    <option value="3">
+                        Semester 3
+                    </option>
+
+                    <option value="4">
+                        Semester 4
+                    </option>
+
+                    <option value="5">
+                        Semester 5
+                    </option>
+
+                    <option value="6">
+                        Semester 6
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RESULT SUMMARY -->
+
+            <div id="resultSummary"></div>
+
+
+            <!-- RESULTS TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Max Marks
+                            </th>
+
+                            <th>
+                                Marks
+                            </th>
+
+                            <th>
+                                Grade
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="resultTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        College Results App |
+        Web Development Project
+
+    </footer>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FLASK STATIC JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+```
+
+</body>
+
+</html>
+
